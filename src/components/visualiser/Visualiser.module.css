@@ -1,0 +1,38 @@
+.visualiser {
+    width: 100%;
+    height: 250px;
+    border: 2px solid black;
+    padding: 60px 24px 24px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    box-sizing: border-box;
+}
+
+.nodeGroup {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nullText {
+    font-size: 20px;
+    font-weight: bold;
+    margin-left: 8px;
+}
+.subgrp{
+    display: flex;
+    flex-direction: column;
+}
+.visualiser{
+    position: relative;
+}
+.svgLayer{
+    position:absolute;
+    top:0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+
+}

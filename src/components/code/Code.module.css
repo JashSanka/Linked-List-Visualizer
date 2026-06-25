@@ -1,0 +1,20 @@
+.codeSection {
+    padding: 16px;
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+}
+
+.editor{
+    overflow: hidden;
+border-radius: 10px;
+}
+
+.runButton {
+    padding:8px;
+    cursor: pointer;
+    border: 2px solid black;
+    border-radius: 8px;
+}

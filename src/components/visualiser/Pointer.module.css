@@ -1,0 +1,6 @@
+.point{
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin-bottom: 5px;
+}
