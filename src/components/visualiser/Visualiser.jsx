@@ -1,4 +1,4 @@
-import {useState,useEffect,useRef} from 'react'
+import {useState,useEffect,useRef,useMemo} from 'react'
 import Node from "./Node"
 import Arrow from "./Arrow"
 import styles from "./Visualiser.module.css"
@@ -6,33 +6,12 @@ import Pointer from "./Pointer"
 import { parseTraversal } from '../parser/parseTraversal'
 
 export default function Visualiser({code}){
-    const nodes=[
-    {
-        id: 0,
-        value: 1,
-        next: 1
-    },
-    {
-        id: 1,
-        value: 2,
-        next: 2  
-    },
-    {
-        id: 2,
-        value: 3,
-        next: 3
-    },
-    {
-        id: 3,
-        value: 4,
-        next: 4
-    },
-    {
-        id: 4,
-        value: 5,
-        next: null
-    }]
-    const steps=parseTraversal(code,nodes.length)
+    const [valueInput,setValueInput]=useState("10,20,3,4,5")
+    const values=valueInput.split(",").map(value=>value.trim()).filter(value=>value!=="").map(Number)
+    const cyclicPosition=-1;
+    const steps=useMemo(()=>{
+        return parseTraversal(code,values,cyclicPosition)
+    },[code,values,cyclicPosition])
     const nodeRefs=useRef({})
     const visualiserRef = useRef(null);
     const [currentStep,setCurrentStep]=useState(0)
@@ -87,6 +66,17 @@ export default function Visualiser({code}){
     
     return(
         <div>
+        <div className={styles.builder}>
+            <h3>Linked List Builder</h3>
+            <label>Values</label>
+            <input value={valueInput} onChange={(event)=>{
+                setValueInput(event.target.value)
+            }}/>
+            <p>
+                Parsed Value:
+                {JSON.stringify(values)}
+            </p>
+        </div>
        <div className={styles.visualiser} ref={visualiserRef}>
             <svg className={styles.svgLayer}>
                 <defs>

@@ -1,17 +1,11 @@
 import evaluateExpression  from "./evaluateExpression.js";
 import executeBlock from "./executeBlock.js";
-export function parseTraversal(code,nodeCount){
+import buildLinkedList from "../../utils/buildLinkedList.js";
+export function parseTraversal(code,values,cyclePosition){
     const lines=code.split("\n").filter(line=>line.trim()!=="");
     const pointers={};
     const steps=[];
-    const nodes=[];
-    for(let i=0;i<nodeCount;i++){
-        nodes.push({
-            id: i,
-            value: i+1,
-            next: i===nodeCount-1?null:i+1
-        });
-    }
+    const nodes=buildLinkedList(values,cyclePosition);
     function createSnapshot(){
         const snapshotPointers=[];
         for(const name in pointers){
