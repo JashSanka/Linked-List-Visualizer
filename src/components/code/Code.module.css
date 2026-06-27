@@ -1,20 +1,72 @@
 .codeSection {
-    padding: 16px;
-    margin-bottom: 16px;
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    padding: 1rem;
+    display: grid;
+    gap: 14px;
+    padding: 18px;
+    border: 1px solid #d8dee8;
+    border-radius: 8px;
+    background: #ffffff;
+    box-shadow: 0 10px 28px rgba(31, 41, 55, 0.08);
 }
 
-.editor{
+.codeHeader {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.codeHeader p {
+    margin: 0;
+    color: #697789;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.codeHeader h2 {
+    margin: 4px 0 0;
+    color: #17202f;
+    font-size: 1.15rem;
+}
+
+.codeHeader span {
+    border: 1px solid #d4dde8;
+    border-radius: 999px;
+    background: #f7f9fc;
+    color: #405066;
+    font-size: 0.78rem;
+    font-weight: 800;
+    padding: 7px 10px;
+    white-space: nowrap;
+}
+
+.editor {
+    height: clamp(500px, 66vh, 680px);
     overflow: hidden;
-border-radius: 10px;
+    border: 1px solid #1f2937;
+    border-radius: 8px;
+    background: #111827;
+}
+
+@media (max-width: 640px) {
+    .editor {
+        height: 460px;
+    }
 }
 
 .runButton {
-    padding:8px;
+    min-height: 42px;
+    border: 1px solid #2d6a6a;
+    border-radius: 7px;
+    background: #2d6a6a;
+    color: #ffffff;
     cursor: pointer;
-    border: 2px solid black;
-    border-radius: 8px;
+    font: inherit;
+    font-weight: 800;
+    padding: 0 16px;
+}
+
+.runButton:hover {
+    background: #255958;
 }

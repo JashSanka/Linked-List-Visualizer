@@ -1,10 +1,33 @@
+.nodeCard {
+    display: grid;
+    justify-items: center;
+    gap: 8px;
+}
+
 .node {
-    width: 60px;
-    height: 60px;
-    border: 2px solid black;
+    width: 68px;
+    height: 68px;
+    border: 2px solid #253247;
+    border-radius: 8px;
+    background: #ffffff;
+    color: #17202f;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 20px;
-    font-weight: bold;
+    font-size: 1.18rem;
+    font-weight: 900;
+    box-shadow: 0 8px 18px rgba(31, 41, 55, 0.12);
+}
+
+.nodeMeta {
+    min-width: 74px;
+    border: 1px solid #d8dee8;
+    border-radius: 999px;
+    background: #f7f9fc;
+    color: #5d6b7d;
+    font-size: 0.72rem;
+    font-weight: 800;
+    line-height: 1;
+    text-align: center;
+    padding: 7px 9px;
 }

@@ -3,6 +3,7 @@ import {useState} from 'react'
 import Header from "./components/header/Header"
 import Code from "./components/code/Code"
 import Visualiser from './components/visualiser/Visualiser'
+import styles from "./App.module.css"
 function App() {
   const [code,setCode]=useState(`
     
@@ -16,11 +17,13 @@ def detectCycle(head):
   `)
 
   return (
-    <div>
+    <main className={styles.app}>
       <Header/>
-      <Code code={code} setCode={setCode}/>
-      <Visualiser code={code}/>
-    </div>
+      <div className={styles.workspace}>
+        <Code code={code} setCode={setCode}/>
+        <Visualiser code={code}/>
+      </div>
+    </main>
   )
 }
 

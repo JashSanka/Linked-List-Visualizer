@@ -1,6 +1,38 @@
-.point{
+.point {
     display: flex;
     flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    min-height: 42px;
+    color: #ffffff;
+    font-size: 0.74rem;
+    font-weight: 900;
     text-align: center;
-    margin-bottom: 5px;
+    text-transform: uppercase;
+}
+
+.point span:first-child {
+    border-radius: 999px;
+    background: #2d6a6a;
+    padding: 6px 10px;
+    box-shadow: 0 8px 16px rgba(45, 106, 106, 0.18);
+}
+
+.pointerStem {
+    width: 2px;
+    height: 12px;
+    background: #2d6a6a;
+    position: relative;
+}
+
+.pointerStem::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    bottom: -5px;
+    width: 8px;
+    height: 8px;
+    border-right: 2px solid #2d6a6a;
+    border-bottom: 2px solid #2d6a6a;
+    transform: translateX(-50%) rotate(45deg);
 }

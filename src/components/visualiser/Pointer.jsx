@@ -3,7 +3,7 @@ export default function Pointer({name}){
     return(
         <div className={styles.point}>
             <span>{name}</span>
-            <span>↓</span>
+            <span className={styles.pointerStem}></span>
         </div>
     )
 }

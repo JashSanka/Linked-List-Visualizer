@@ -1,4 +1,3 @@
-import evaluateExpression  from "./evaluateExpression.js";
 import executeBlock from "./executeBlock.js";
 import buildLinkedList from "../../utils/buildLinkedList.js";
 export function parseTraversal(code,values,cyclePosition){
@@ -19,7 +18,7 @@ export function parseTraversal(code,values,cyclePosition){
             nodes: structuredClone(nodes)
         };
     }
-    
+    steps.push(createSnapshot());
     executeBlock(lines,pointers,nodes,steps,createSnapshot);
     return steps;
 }
