@@ -1,9 +1,9 @@
 import styles from "./Node.module.css"
-export default function Node({value,nextValue}){
+export default function Node({value,nextValue,nodeRef}){
     return(
-        <div>
-        <div className={styles.node}>{value}</div>
-        <div>
+        <div className={styles.nodeCard}>
+        <div className={styles.node} ref={nodeRef}>{value}</div>
+        <div className={styles.nodeMeta}>
         {
             nextValue===null?"NULL":`Node ${nextValue}`
         }
